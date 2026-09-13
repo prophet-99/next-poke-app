@@ -1,7 +1,9 @@
 // TODO: Refactor this, change domain entity to correct LAYER / + API CONSTANTS
-import type { PokemonDetailResponse } from '@/features/home/data/models/pokemonDetailResponse';
+import type { PokemonDetailResponse } from '@/core/api/models/pokemonDetailResponse';
+import { adaptToPokemonDetailEntity } from '@/features/detail/data/adapters/adaptToPokemonDetailEntity';
+import type { PokemonDetailEntity } from '@/features/detail/domain/entities/PokemonDetailEntity';
 
-const pokemonPromises = new Map<string, Promise<PokemonDetailResponse>>();
+const pokemonPromises = new Map<string, Promise<PokemonDetailEntity>>();
 
 export const getPokemon = (pokemonId: string) => {
   const cachedPromise = pokemonPromises.get(pokemonId);
@@ -13,7 +15,10 @@ export const getPokemon = (pokemonId: string) => {
     if (!response.ok)
       throw new Error(`Failed to fetch pokemon with id ${pokemonId}`);
 
-    return (await response.json()) as PokemonDetailResponse;
+    const parsedData = adaptToPokemonDetailEntity(
+      (await response.json()) as PokemonDetailResponse
+    );
+    return parsedData;
   });
   pokemonPromises.set(pokemonId, newPromise);
 

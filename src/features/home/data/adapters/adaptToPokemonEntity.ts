@@ -1,4 +1,4 @@
-import type { PokemonDetailResponse } from '@/features/home/data/models/pokemonDetailResponse';
+import type { PokemonDetailResponse } from '@/core/api/models/pokemonDetailResponse';
 import type { PokemonEntity } from '@/features/home/domain/entities/PokemonEntity';
 
 const handleString = (value: string | null | undefined): string => value ?? '';

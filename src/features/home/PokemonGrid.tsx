@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 
-import PokemonCard from './PokemonCard';
+import useFetch from '@/core/hooks/useFetch';
+import PokedexLayout from '@/core/layouts/PokedexLayout';
 import type { PokemonResponse } from './data/models/pokemonResponse';
-import type { PokemonDetailResponse } from './data/models/pokemonDetailResponse';
+import type { PokemonDetailResponse } from '@/core/api/models/pokemonDetailResponse';
 import { adaptToPokemonEntity } from './data/adapters/adaptToPokemonEntity';
 import type { PokemonEntity } from './domain/entities/PokemonEntity';
-import useFetch from '@/core/hooks/useFetch';
+import PokemonCard from './PokemonCard';
+import PokemonSearch from './PokemonSearch';
 
 const PokemonGrid = () => {
   const { data: pokemonResponse } = useFetch<PokemonResponse>(
@@ -34,14 +36,41 @@ const PokemonGrid = () => {
   }, [pokemonResponse]);
 
   return (
-    <>
-      <h1 className="mb-6 font-bold text-4xl">Pokedex</h1>
-      <article className="grid grid-cols-[repeat(auto-fill,minmax(17rem,1fr))] gap-4">
-        {pokemons.map((pokemon) => (
-          <PokemonCard key={pokemon.id} pokemon={pokemon} />
-        ))}
-      </article>
-    </>
+    <PokedexLayout>
+      <PokedexLayout.Overview>
+        <div className="flex items-start justify-between gap-3">
+          <h1 className="font-display text-3xl font-extrabold tracking-tight text-card md:text-4xl">
+            Pokédex
+          </h1>
+          <span className="font-display text-lg font-extrabold text-card/90">
+            60
+          </span>
+        </div>
+
+        <div className="mt-2 flex flex-wrap gap-2">
+          <span className="rounded-full bg-white/25 px-3 py-1 text-xs font-bold text-card">
+            Generación I
+          </span>
+        </div>
+
+        <div className="mt-8">
+          <PokemonSearch />
+        </div>
+
+        <p className="mt-4 text-sm leading-relaxed text-card/90">
+          Selecciona un Pokémon del listado para abrir su ficha completa con
+          estadísticas, evoluciones y movimientos.
+        </p>
+      </PokedexLayout.Overview>
+
+      <PokedexLayout.Content>
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(17rem,1fr))] gap-4">
+          {pokemons.map((pokemon) => (
+            <PokemonCard key={pokemon.id} pokemon={pokemon} />
+          ))}
+        </div>
+      </PokedexLayout.Content>
+    </PokedexLayout>
   );
 };
 
