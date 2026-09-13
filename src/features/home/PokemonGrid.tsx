@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 
+import { useSearchParams } from 'react-router';
+
 import useFetch from '@/core/hooks/useFetch';
 import PokedexLayout from '@/core/layouts/PokedexLayout';
 import type { PokemonResponse } from './data/models/pokemonResponse';
@@ -14,6 +16,12 @@ const PokemonGrid = () => {
     'https://pokeapi.co/api/v2/pokemon?limit=10'
   );
   const [pokemons, setPokemons] = useState<PokemonEntity[]>([]);
+  const [searchParams] = useSearchParams();
+  const search = searchParams.get('search') || '';
+
+  const filterdPokemons = pokemons.filter((pokemon) =>
+    pokemon.name.toLowerCase().includes(search.toLowerCase())
+  );
 
   useEffect(() => {
     if (!pokemonResponse?.results) return;
@@ -65,7 +73,7 @@ const PokemonGrid = () => {
 
       <PokedexLayout.Content>
         <div className="grid grid-cols-[repeat(auto-fill,minmax(17rem,1fr))] gap-4">
-          {pokemons.map((pokemon) => (
+          {filterdPokemons.map((pokemon) => (
             <PokemonCard key={pokemon.id} pokemon={pokemon} />
           ))}
         </div>

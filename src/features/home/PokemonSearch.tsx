@@ -1,11 +1,30 @@
+import type { ChangeEvent } from 'react';
+import { useSearchParams } from 'react-router';
+
 const PokemonSearch = () => {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const searchValue = searchParams.get('search') || '';
+
+  const handleSearchChange = ({ target }: ChangeEvent<HTMLInputElement>) => {
+    const urlSearch = new URLSearchParams(searchParams);
+
+    if (target.value.trim()) {
+      urlSearch.set('search', target.value.trim());
+    } else {
+      urlSearch.delete('search');
+    }
+
+    setSearchParams(urlSearch, { replace: true });
+  };
+
   return (
     <section className="relative">
       <input
         placeholder="Buscar Pokémon..."
         aria-label="Buscar Pokémon"
         className="w-full rounded-2xl bg-white/25 py-3 pl-11 pr-4 text-sm font-semibold text-card outline-none backdrop-blur-sm placeholder:text-card/80 focus:ring-2 focus:ring-white/60"
-        value=""
+        value={searchValue}
+        onChange={handleSearchChange}
       />
       <svg
         xmlns="http://www.w3.org/2000/svg"
